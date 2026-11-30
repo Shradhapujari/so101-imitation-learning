@@ -12,7 +12,7 @@ deliberately sloppy demos succeeded in **X/20** (Fisher exact p = X).
 
 | | Link |
 |---|---|
-| Clean dataset (50 episodes) | [hf.co/datasets/HF_USER/so101_cube_to_bowl](https://huggingface.co/datasets/HF_USER/so101_cube_to_bowl) |
+| Clean dataset (50 episodes) | [hf.co/datasets/HF_USER/so101_cube_to_bowl_clean](https://huggingface.co/datasets/HF_USER/so101_cube_to_bowl_clean) |
 | Sloppy dataset (50 episodes) | [hf.co/datasets/HF_USER/so101_cube_to_bowl_sloppy](https://huggingface.co/datasets/HF_USER/so101_cube_to_bowl_sloppy) |
 | Trained ACT model | [hf.co/HF_USER/act_clean50](https://huggingface.co/HF_USER/act_clean50) |
 | Video (60–90 s) | _link_ |
@@ -53,11 +53,11 @@ ends up in the bowl and the arm returns home.
 $EDITOR scripts/config.sh
 
 # 2. Record (keys: → next episode, ← re-record, Esc stop)
-scripts/record.sh so101_cube_to_bowl 50
+scripts/record.sh so101_cube_to_bowl_clean 50
 scripts/record.sh so101_cube_to_bowl_sloppy 50
 
 # 3. Train on a GPU (Colab/Kaggle)
-scripts/train.sh so101_cube_to_bowl act_clean50
+scripts/train.sh so101_cube_to_bowl_clean act_clean50
 scripts/train.sh so101_cube_to_bowl_sloppy act_sloppy50
 
 # 4. Evaluate: schedule trials, run them block by block, score, report

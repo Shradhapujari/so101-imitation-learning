@@ -1,6 +1,6 @@
 # Recording SOP: cube to bowl (SO-101)
 
-**Version:** v1 · **Owner:** Zeel · **Applies to:** `so101_cube_to_bowl` (clean) and `so101_cube_to_bowl_sloppy`
+**Version:** v1 · **Owner:** Zeel · **Applies to:** `so101_cube_to_bowl_clean` and `so101_cube_to_bowl_sloppy`
 
 Fill in every `__` before your first recording session. Measure these values; don't guess them.
 If you change any rule, raise the version number and write down why in [NOTES.md](../NOTES.md).
