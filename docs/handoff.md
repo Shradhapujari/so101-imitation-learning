@@ -2,6 +2,22 @@
 
 Updated at the end of every session. Newest session at the top.
 
+## 2026-11-30 · driver: ZP
+
+### Done
+- Opened the setup PR (#28) from my account, Shradha requested as reviewer. CI hasn't run on it yet; asked Mayuresh on the PR to check that Actions are enabled.
+- ZP-1 (#1): D1–D4 and D6–D10 accepted, committed on `zp/docs/plan` (`docs(decisions): accept D1-D4 and D6-D10 as lead`). D2: no Trackio Space, the local database is copied off Colab. D1: Colab's Python 3.13 accepted. D4: `<hf-org>` = `MSZ-Robotics`.
+- ZP-3 (#7) on `zp/fix/lerobot-v070`: setup.md for v0.7.0, `--dataset.no_stamp=true` and `CHECK_ONLY=1` in record.sh, `scripts/check_record_args.py`, clean set renamed, W&B key out of `.env.example`. Argument check passes with fake ports on LeRobot v0.7.0 (`410c095e`, Python 3.12.8, Windows), in about 40 s, and creates no dataset folder.
+
+### Next
+- Setup PR merges → rebase `zp/docs/plan` onto `main`, push with `--force-with-lease`, open the plan PR.
+- Plan merges → `git rebase --onto origin/main 278c7fa zp/fix/lerobot-v070`, open the ZP-3 PR. `CONTRIBUTIONS.md` will need a small conflict fix there (both branches add a ZP line).
+- ZP-2 (#2) once the parts are on hand: power supplies first.
+
+### Blockers
+- Setup PR: Shradha's review and CI.
+- Hardware state still to post on #2.
+
 ## 2026-11-29 · driver: MM
 
 ### Done
