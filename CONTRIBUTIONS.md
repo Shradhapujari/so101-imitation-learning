@@ -51,7 +51,11 @@ Entries say when someone worked inside another person's workstream.
   installs LeRobot v0.7.0, pins the dataset commit, checks and runs `scripts/train.sh`, measures
   seconds per 1k steps from the training log, loads the pushed model back and runs one
   inference step, and writes `results/train/<run>.json`. Every cell was run locally on a small
-  cached dataset with the Hub steps replaced; the Colab run itself is still to do.
+  cached dataset with the Hub steps replaced.
+- **2026-11-30, pipeline test run on Colab (#12).** Created the Hugging Face org `MSZ-Robotics`.
+  Ran the notebook on a T4: `MSZ-Robotics/act_pipeline_test` trained for 2000 steps, was pushed
+  and loaded back; 575.5 s per 1k steps measured. Found that Trackio Spaces need a paid plan on
+  organizations (HTTP 402), so the run's curves were kept from Colab's local database.
 - **2026-11-29, not yet committed:** an audit of the scripts against LeRobot v0.7.0, and a
   prototype demo-quality checker that belongs to P2. Both are described in `docs/handoff.md`
   and go to their owners through issues.

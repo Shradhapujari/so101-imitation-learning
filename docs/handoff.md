@@ -2,6 +2,31 @@
 
 Updated at the end of every session. Newest session at the top.
 
+## 2026-11-30 (evening) · driver: MM · issue #12, Colab run
+
+### Done
+- **Hugging Face org `MSZ-Robotics`** created: free plan, type Community, owner `Mayuresh-msm16`. This is the plan's `<hf-org>`. The docs still say `<hf-org>`, and Zeel and Shradha are not members yet.
+- **#12 run on Colab** (T4, Python 3.13.16, LeRobot v0.7.0, commit `02f8fe6`). The notebook ran top to bottom.
+  - Model pushed to `MSZ-Robotics/act_pipeline_test`, then loaded back from the Hub with one inference step; the action has size 6, matching the dataset.
+  - Measured 575.5 s per 1k steps at batch size 8, and 1% of each step waiting for data.
+  - Committed `configs/act_pipeline_test.json` and `results/train/act_pipeline_test.json` (`c761701`).
+- **Trackio:** creating the Space `MSZ-Robotics/so101-training` was refused with HTTP 402, because free organizations can't host Gradio Spaces (Team plan only).
+  - The run `mm-act_pipeline_test-s1000` (20 points, steps 100–2000) went to Colab's local database instead. It was copied to `SO-101/trackio/colab-2026-11-30/` on Mayuresh's machine, outside git.
+  - To view it: `TRACKIO_DIR=<that folder> trackio show --project so101-imitation-learning`.
+- The first Colab connection failed with an SSL error to a europe-west4 runtime. A second try got a us-west4 runtime, which worked. The cause was not found; reloading and reconnecting fixed it.
+
+### Next
+- **D2 needs another look (lead):** Trackio Spaces can't live under the free org. Options:
+  - a Space on one person's free account;
+  - the paid Team plan;
+  - local Trackio databases copied off after each run, outside git.
+
+  Until then, the notebook's `TRACKIO_SPACE` falls back to local logging, and its training record names a Space that doesn't exist. Fix that in the notebook once D2 is settled.
+- **For MM-5 (#18):** at the measured speed, 100k steps would take about 16 h on a T4, and the free Colab session here was offered about 3 h 50 min. So the step count, or checkpoint-and-resume across sessions, has to be decided before training the real models. TODO(measure): loss at the chosen step count.
+- Colab now runs Python 3.13, while D1 pins 3.12. LeRobot v0.7.0 allows ≥3.12. Note it in D1, or pin the Colab runtime if that's possible.
+- Replace `<hf-org>` with `MSZ-Robotics` in the docs, and invite ZP and SP to the org (needs Mayuresh's yes).
+- The PR order is unchanged: #6, #10, #8, #12, after the setup and plan PRs merge.
+
 ## 2026-11-30 (later) · driver: MM · issues #8 and #12
 
 ### Done
