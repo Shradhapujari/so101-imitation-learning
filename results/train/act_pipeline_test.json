@@ -1,0 +1,25 @@
+{
+  "run": "act_pipeline_test",
+  "commit": "02f8fe6935221b76f2adcaef53ab354c9cccdec1",
+  "uncommitted_changes": false,
+  "config_path": "configs/act_pipeline_test.json",
+  "seed": 1000,
+  "dataset_repo_id": "lerobot/svla_so101_pickplace",
+  "dataset_revision": "f641879e22172be7e8161d5e6c1503c2d2feb657",
+  "policy_repo_id": "MSZ-Robotics/act_pipeline_test",
+  "trackio_run": "mm-act_pipeline_test-s1000",
+  "steps": 2000,
+  "date": "2026-11-30T21:09:20Z",
+  "ran_by": "MM",
+  "extra": {
+    "seconds_per_1k_steps": 575.5,
+    "data_loading_share": 0.01,
+    "wall_clock_s": 1240,
+    "batch_size": 8,
+    "gpu": "Tesla T4",
+    "lerobot": "v0.7.0",
+    "python": "3.13.16",
+    "trackio_space": "none (Space creation refused: HTTP 402, free orgs cannot host Gradio Spaces)",
+    "trackio_local_db": "copied from the Colab session to Mayuresh's machine, outside git"
+  }
+}
