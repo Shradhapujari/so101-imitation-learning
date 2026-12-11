@@ -31,5 +31,6 @@ Refs: #
 - [ ] Tests and linters pass locally (`pre-commit run --all-files`, `python -m unittest discover -s eval`)
 - [ ] Every commit's author is the person who did that work
 - [ ] `CONTRIBUTIONS.md` updated
+- [ ] `README.md` and `ARCHITECTURE.md` still true (setup, commands, data flow, modules), or "docs unaffected"
 - [ ] No secrets, datasets, videos, model weights or tracking folders added
 - [ ] Reviewer is someone who does not own this workstream

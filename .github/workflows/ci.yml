@@ -32,3 +32,21 @@ jobs:
         run: python -m unittest discover -s eval -v
       - name: Shell scripts parse
         run: for f in scripts/*.sh; do bash -n "$f"; done
+
+  docs-check:
+    # Non-blocking: warns when code that README.md or ARCHITECTURE.md describes changes but neither doc does.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: README.md / ARCHITECTURE.md touched when the pipeline changes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          changed=$(git diff --name-only "$BASE"...HEAD)
+          if grep -qE '^(scripts/|eval/|\.github/workflows/|requirements|\.pre-commit-config)' <<<"$changed" \
+             && ! grep -qxE 'README\.md|ARCHITECTURE\.md' <<<"$changed"; then
+            echo "::warning::This PR changes scripts/, eval/ or tooling but not README.md or ARCHITECTURE.md. Check both are still true, or say 'docs unaffected' in the PR."
+          fi
